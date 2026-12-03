@@ -322,6 +322,12 @@ body.light .slogan{color:#b83010}
 .utag-purple{background:#a855f722;color:#a855f7;border:1px solid #a855f755}
 .utag-teal{background:#26c6a822;color:#26c6a8;border:1px solid #26c6a855}
 .utag-pink{background:#ec489922;color:#ec4899;border:1px solid #ec489955}
+.utag-first{background:linear-gradient(90deg,#f0a83240,#ec489940);color:#f6b94a;border:1px solid #f0a83299;box-shadow:0 0 8px #f0a83244}
+.utag-beta{background:#6366f122;color:#818cf8;border:1px solid #6366f166}
+.utag-alfa{background:#06b6d422;color:#22c3e0;border:1px solid #06b6d466}
+body.light .utag-first{color:#b45309;border-color:#d9770699}
+body.light .utag-beta{color:#4f46e5}
+body.light .utag-alfa{color:#0e7490}
 
 /* ── ADMIN PANEL ── */
 .admin-wrap{padding:.8rem 1.2rem 2rem;max-width:900px;margin:0 auto}
@@ -364,7 +370,7 @@ body.light .slogan{color:#b83010}
 .admin-stat .asn{font-size:1.3rem;font-weight:800}
 .admin-stat .asl{font-size:.65rem;color:var(--text3);text-transform:uppercase}
 .tag-picker{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
-.tag-pick-btn{border:none;border-radius:50px;padding:.25rem .7rem;font-size:.72rem;font-weight:700;cursor:pointer;opacity:.7;transition:opacity .15s}
+.tag-pick-btn{white-space:nowrap;border:none;border-radius:50px;padding:.25rem .7rem;font-size:.72rem;font-weight:700;cursor:pointer;opacity:.7;transition:opacity .15s}
 .tag-pick-btn:hover,.tag-pick-btn.sel{opacity:1;outline:2px solid #fff4}
 .admin-login-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:1.4rem;max-width:320px;margin:2rem auto}
 .admin-login-box h3{font-size:1rem;font-weight:700;margin-bottom:1rem;text-align:center}
@@ -2260,7 +2266,9 @@ const ADMIN_PASS='19821982';
 const ADMIN_UIDS=[];
 const TAG_OPTIONS=[
   {color:'red',label:'Usta'},{color:'gold',label:'Uzman'},{color:'blue',label:'Üye'},
-  {color:'green',label:'Yeni'},{color:'purple',label:'VIP'},{color:'teal',label:'Pro'},{color:'pink',label:'Star'}
+  {color:'green',label:'Yeni'},{color:'purple',label:'VIP'},{color:'teal',label:'Pro'},{color:'pink',label:'Star'},
+  // Tester etiketleri (renk anahtarı = CSS sınıfı; Firestore'a {color,label} olarak yazılır)
+  {color:'first',label:'1.st Tester'},{color:'beta',label:'Beta Tester'},{color:'alfa',label:'Alfa Tester'}
 ];
 const TAG_COLORS=TAG_OPTIONS.map(t=>t.color);
 
@@ -3566,3 +3574,4 @@ renderQuizStats();
 </script>
 </body>
 </html>
+        
